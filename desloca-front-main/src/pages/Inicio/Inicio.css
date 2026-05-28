@@ -1,0 +1,162 @@
+/* --- ESTRUTURA DA PÁGINA --- */
+.inicio-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+
+  transform: translateX(-100px);
+}
+
+.inicio-content-wrapper {
+  width: 100%;
+  max-width: 950px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- BANNER DE BOAS VINDAS --- */
+.inicio-welcome-banner {
+  margin-bottom: 40px;
+}
+
+.banner-content h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: var(--color-secondary-dark);
+}
+
+.banner-content p {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: var(--color-secondary-dark);
+}
+
+/* --- ATALHOS RÁPIDOS --- */
+.atalhos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.atalho-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e9e9e9;
+  transition: all 0.2s ease;
+}
+
+.atalho-card:hover {
+  border-color: var(--color-primary);
+}
+
+.atalho-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.atalho-icon .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.atalho-icon.primary {
+  background-color: #fffaf7;
+  color: var(--color-primary);
+}
+
+.atalho-icon.warning {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.atalho-icon.info {
+  background-color: #e0f2fe;
+  color: #0284c7;
+}
+
+.atalho-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-secondary-dark);
+  margin: 0 0 8px 0;
+}
+
+.atalho-card p {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+/* --- CARD DESTAQUE (PRÓXIMA VIAGEM) --- */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.dash-card.proxima-viagem {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  border: 1px solid #e9e9e9;
+}
+
+.card-icon-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background-color: #f0fdf4;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon-large .material-symbols-outlined {
+  font-size: 40px;
+}
+
+.card-info h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-info .highlight {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-secondary-dark);
+  margin: 0 0 8px 0;
+}
+
+.card-info .detail {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}

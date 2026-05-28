@@ -1,0 +1,626 @@
+/* --- FUNDO GERAL DA PÁGINA --- */
+
+.lp-background {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-background-dark);
+  padding: 40px 0 0 0;
+}
+
+/* Container que centraliza tudo */
+.lp-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+  padding: 0 24px;
+}
+
+/* --- CLASSE BASE DOS CARDS BRANCOS --- */
+
+.lp-card {
+  background-color: var(--color-background-light);
+  border-radius: 32px;
+  box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================================
+
+   1. NAVBAR CARD
+
+   ========================================= */
+
+.navbar-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 16px 36px;
+  border-radius: 50px;
+}
+
+.lp-logo-img {
+  height: 28px;
+  display: block;
+}
+
+/* Agrupa os links e botões encostados à direita */
+.lp-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.lp-nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.lp-nav-links a {
+  text-decoration: none;
+  color: var(--color-secondary-dark);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.lp-nav-links a:hover {
+  color: var(--color-primary);
+}
+
+.lp-nav-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+/* =========================================
+
+   2. HERO CARD
+
+   ========================================= */
+
+.hero-card {
+  display: flex;
+  padding: 0;
+  align-items: stretch;
+}
+
+.hero-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 64px; /* O padding fica apenas no bloco de texto agora */
+}
+
+/* Container que segura a imagem */
+.hero-image-container {
+  flex: 1.2;
+  border-radius: 32px;
+  overflow: hidden;
+  min-height: 400px;
+  display: flex;
+}
+
+/* A imagem em si, cobrindo todo o espaço sem distorcer */
+.hero-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-content h1 {
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 0 0 20px 0;
+  color: var(--color-secondary-dark);
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  margin: 0 0 32px 0;
+  max-width: 90%;
+}
+
+/* =========================================
+
+   3. FEATURES CARD
+
+   ========================================= */
+
+.features-card {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 40px 40px;
+  border-radius: 40px;
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-secondary-dark);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* --- FEATURES CARD --- */
+
+.feature-item .material-symbols-outlined {
+  font-size: 36px;
+  color: var(--color-secondary-dark);
+  -webkit-text-stroke: 1px var(--color-secondary-dark);
+}
+
+.feature-item .material-symbols-outlined,
+.feature-item svg {
+  color: var(--color-secondary-dark);
+}
+
+/* =========================================
+
+   4. SOLUÇÕES CARD
+
+   ========================================= */
+
+.solucoes-content {
+  display: flex;
+  gap: 20px;
+}
+
+/* Coluna da Esquerda (Abas) */
+
+.solucoes-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.solucoes-tab {
+  background-color: var(--color-background-dark);
+  border-radius: 24px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--color-secondary-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.solucoes-tab p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Coluna da Direita (Área Grande) */
+
+.solucoes-display {
+  flex: 1;
+  background-color: var(--color-background-dark);
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  padding: 30px 30px 30px 60px;
+  gap: 40px;
+}
+
+.display-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.display-text h3 {
+  font-size: 28px;
+  color: var(--color-secondary-dark);
+  margin: 0 0 16px 0;
+}
+
+.display-text p {
+  font-size: 15px;
+  color: var(--color-secondary);
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+
+/* .display-image {
+  flex: 1.2;
+  background-color: #cbd5e1;
+  border-radius: 24px;
+  border: 1.5px solid var(--color-black);
+  min-height: 320px;
+  width: 100%;
+} */
+
+/* Container que segura a imagem */
+.display-image-container {
+  flex: 0.8; /* Deixa o espaço da imagem um pouco mais estreito que o texto, criando o formato retrato */
+  border-radius: 24px; /* Arredondamento suave acompanhando o card */
+  overflow: hidden;
+  height: 360px; /* Trava a altura máxima! Assim o card não cresce. */
+}
+
+/* A imagem em si, cobrindo todo o espaço sem distorcer */
+.display-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* A MÁGICA: Preenche o espaço cortando as sobras em vez de amassar a foto */
+  object-position: center; /* Centraliza a foto nas mãos/teclado */
+  display: block;
+}
+
+/* =========================================
+   5. VANTAGENS CARD
+   ========================================= */
+
+/* Linha de Estatísticas (Escuros) */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  flex: 1;
+  background-color: var(--color-secondary-dark);
+  border-radius: 24px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.stat-icon {
+  color: var(--color-primary);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.stat-card h3 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.stat-card p {
+  font-size: 14px;
+  color: #c2c9d1; /* Um cinza clarinho para dar contraste com o fundo azul */
+  margin: 0;
+}
+
+/* Grid de Benefícios (Claros) */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.benefit-card {
+  background-color: var(--color-background-dark);
+  border-radius: 24px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.benefit-icon {
+  font-size: 32px;
+  color: var(--color-secondary-dark);
+  /* Deixa o ícone preenchido e mais grosso */
+  font-variation-settings: "FILL" 1;
+}
+
+.benefit-card p {
+  font-size: 16px;
+  color: var(--color-secondary-dark);
+  line-height: 1.5;
+  margin: 0;
+}
+/* cards geral */
+.tag {
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 22px;
+}
+
+.geral-card {
+  padding: 46px 80px;
+}
+
+.geral-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 48px auto;
+}
+
+.geral-header h2 {
+  font-size: 32px;
+  color: var(--color-secondary-dark);
+  margin: 26px 0 16px 0;
+}
+
+.geral-header p {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   6. CTA CARD
+   ========================================= */
+.cta-card {
+  background-color: var(--color-secondary-dark);
+  padding: 64px 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta-card h2 {
+  font-size: 36px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.cta-card p {
+  font-size: 16px;
+  max-width: 650px;
+  line-height: 1.5;
+  margin: 0;
+  color: #c2c9d1; /* Cinza claro para leitura confortável no fundo azul */
+}
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* Modificação específica para o botão "outline" brilhar no fundo escuro */
+.cta-actions .btn-outline {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.cta-actions .btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   7. CONTATO CARD
+   ========================================= */
+.contato-content {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+/* Formulário (Lado Esquerdo) */
+.contato-form {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-2 {
+  display: flex;
+  gap: 16px;
+}
+
+.form-row-2 .form-group-col {
+  flex: 1;
+}
+
+.form-group-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group-col label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-secondary-dark);
+}
+
+.contact-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  /* Cor e borda exatas do seu mockup */
+  background-color: #f0f1f3;
+  border: 1px solid var(--color-secondary-dark);
+  font-size: 14px;
+  color: var(--color-secondary-dark);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.contact-input:focus {
+  border-color: var(--color-primary);
+}
+
+.textarea-input {
+  resize: none;
+  min-height: 120px;
+}
+
+.contato-btn-wrapper {
+  margin-top: 8px;
+}
+
+/* Informações (Lado Direito) */
+.contato-info-panel {
+  flex: 0.8;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.info-icon-box {
+  width: 44px;
+  height: 44px;
+  background-color: #ffecd6; /* Laranja super clarinho do fundo do ícone */
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-icon-box .material-symbols-outlined {
+  color: var(--color-primary);
+  font-size: 24px;
+  font-variation-settings: "FILL" 1; /* Ícone preenchido */
+}
+
+.info-text h4 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-secondary-dark);
+}
+
+.info-text p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-secondary);
+}
+/* =========================================
+   8. FOOTER
+   ========================================= */
+.lp-footer {
+  background-color: var(--color-secondary-dark);
+  /* Devolvemos as bordas arredondadas apenas no topo */
+  border-radius: 40px 40px 0 0;
+  padding: 64px 80px 32px 80px;
+  color: #ffffff;
+  /* Margem no topo apenas para afastar do Contato */
+  margin-top: 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 64px;
+  margin-bottom: 64px;
+}
+
+.footer-brand {
+  flex: 1;
+  max-width: 350px;
+}
+
+.footer-logo {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+}
+
+.footer-brand p {
+  color: #c2c9d1;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+}
+
+.social-links a {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.social-links a:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-2px); /* Efeitinho de levantar ao passar o mouse */
+}
+
+.footer-links-group {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-col h4 {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-col a {
+  color: #c2c9d1;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.footer-col a:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 32px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #c2c9d1;
+  font-size: 14px;
+}

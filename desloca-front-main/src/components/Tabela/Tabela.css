@@ -1,0 +1,83 @@
+.tabela-wrapper {
+  background-color: var(--color-background-light);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  border: 2px solid var(--color-border-dashed);
+  border-bottom: none;
+  flex-grow: 1;
+}
+
+.tabela-componente {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela-componente thead {
+  background-color: var(--color-background-dark);
+  border-bottom: 2px solid var(--color-border-dashed);
+}
+
+.tabela-componente th {
+  padding: 16px 24px;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.tabela-componente td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-background);
+  color: var(--color-secondary-dark);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela-componente tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ações */
+.acoes-cell {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 100%;
+}
+
+.tabela-wrapper .btn-acao {
+  background: none;
+  border: 1px solid var(--color-secondary-dark);
+  color: var(--color-secondary-dark);
+  border-radius: 20px;
+  width: 44px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tabela-wrapper .btn-acao .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.tabela-wrapper .btn-acao:hover {
+  background-color: var(--color-secondary-dark);
+  color: var(--color-background-light);
+}
+
+/* btn deletar */
+.tabela-wrapper .btn-acao.delete {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.tabela-wrapper .btn-acao.delete:hover {
+  background-color: var(--color-danger);
+  color: var(--color-background-light);
+}

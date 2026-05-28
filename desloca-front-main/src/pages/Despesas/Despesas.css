@@ -1,0 +1,179 @@
+/* area upload */
+.upload-area-modal {
+  border: 2px dashed var(--color-border-input);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  margin-bottom: 24px;
+  cursor: pointer;
+  background-color: transparent;
+  transition: border-color 0.3s;
+}
+
+.upload-area-modal:hover {
+  border-color: var(--color-primary);
+}
+
+.upload-area-modal .upload-icon {
+  font-size: 32px;
+  color: var(--color-text-placeholder);
+  margin-bottom: 8px;
+}
+
+.upload-area-modal p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.upload-area-modal .click-browse {
+  color: var(--color-secondary-dark);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* --- ESTILOS QUANDO UM ARQUIVO É SELECIONADO --- */
+.arquivo-selecionado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: var(--color-background-light);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-input);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.arquivo-selecionado .arquivo-icon {
+  color: var(--color-primary);
+  font-size: 24px;
+}
+
+.arquivo-selecionado .nome-arquivo {
+  font-size: 14px;
+  color: var(--color-secondary-dark);
+  font-weight: 600;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-remover-arquivo {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.btn-remover-arquivo .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* espaçamento das ações do Modal */
+.modal-actions-center {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* --- LAYOUT DO PREVIEW DE DESPESAS --- */
+.preview-despesa-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.preview-despesa-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border-input);
+}
+
+.info-row-top {
+  display: flex;
+  gap: 40px;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-group label {
+  font-size: 11px;
+  color: var(--color-text-muted, #888888);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.info-group p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-secondary-dark);
+  font-weight: 500;
+}
+
+.info-group .info-valor {
+  font-size: 16px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.preview-despesa-comprovante-center {
+  background-color: var(--color-background-dark, #e9e9e9);
+  border-radius: 12px;
+  border: 1px solid var(--color-border-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 250px;
+  padding: 12px;
+}
+
+.preview-despesa-comprovante-center img {
+  max-width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.preview-despesa-comprovante-center iframe {
+  width: 100%;
+  height: 40vh;
+  min-height: 300px;
+  border: none;
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* quando não tem arquivo */
+.mock-preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #888;
+  padding: 32px;
+}
+
+.mock-preview-box p {
+  font-weight: 600;
+  font-size: 16px;
+  margin-top: 12px;
+  color: var(--color-secondary-dark);
+}

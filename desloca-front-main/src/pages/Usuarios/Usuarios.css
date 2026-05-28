@@ -1,0 +1,76 @@
+.acoes-usuarios {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Diferenciar visualmente os papéis (Roles) na tabela */
+.Admin {
+  color: #7e22ce;
+  font-weight: 600;
+}
+.Gestor {
+  color: #0369a1;
+  font-weight: 600;
+}
+.Colaborador {
+  color: #475569;
+}
+
+/* --- ESTILOS DO MODAL DE VISUALIZAR PERFIL --- */
+.perfil-view-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil-header-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.perfil-avatar .material-symbols-outlined {
+  font-size: 72px;
+  color: var(--color-primary, #ea580c);
+}
+
+.perfil-header-info h2 {
+  margin: 0 0 4px 0;
+  font-size: 22px;
+  color: var(--color-primary-dark);
+}
+
+.perfil-header-info p {
+  margin: 0 0 12px 0;
+  color: var(--color-secondary);
+  font-size: 14px;
+}
+
+.perfil-dados-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dado-box {
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-input, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dado-box small {
+  color: var(--color-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dado-box strong {
+  color: var(--color-primary-dark);
+  font-size: 15px;
+}

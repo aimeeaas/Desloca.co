@@ -1,0 +1,80 @@
+/* --- BASE DO BOTÃO --- */
+.custom-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+  border: 1.5px solid transparent;
+}
+
+.custom-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* --- TAMANHOS --- */
+.btn-small {
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+.btn-medium {
+  padding: 10px 24px;
+  font-size: 15px;
+}
+
+.btn-large {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+/* --- VARIANTES --- */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-background-light);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-secondary-light);
+  color: var(--color-secondary-dark);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-background-dark);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-secondary-dark);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-background-dark);
+}
+
+/* Variação excluir */
+.btn-danger {
+  background-color: #ff0000;
+  color: #ffffff;
+  border: 1px solid #ff0000;
+}
+
+.btn-danger:hover {
+  background-color: #d60000;
+  border-color: #d60000;
+}

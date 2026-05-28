@@ -1,0 +1,135 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  background-color: var(--color-background);
+  min-height: 100vh;
+  padding-bottom: 120px;
+}
+
+/* --- CABEÇALHO (Botão e Logo) --- */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 60px 0;
+}
+
+.logo-center {
+  height: 30px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.informacoes-page {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 800px;
+}
+
+.informacoes-page h1 {
+  color: var(--color-secondary-dark);
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.informacoes-page p.description,
+.informacoes-page p.version {
+  color: var(--color-secondary-dark);
+  font-size: 16px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.informacoes-page p.version {
+  font-size: 14px;
+}
+
+.divider {
+  border: none;
+  border-top: 2px solid var(--color-black);
+  margin: 40px 0;
+  opacity: 0.3;
+}
+
+.politicas-section h2,
+.faq-section h2 {
+  color: var(--color-secondary-dark);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordion-item {
+  border-radius: 12px;
+  padding: 24px 34px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* item claro */
+.accordion-item.theme-light {
+  background-color: var(--color-background-dark);
+}
+
+.accordion-item.theme-light .accordion-header h3,
+.accordion-item.theme-light .accordion-header .material-symbols-outlined,
+.accordion-item.theme-light .accordion-content p {
+  color: var(--color-secondary-dark); /* letra escura */
+}
+
+/* item escuro */
+.accordion-item.theme-dark {
+  background-color: var(--color-secondary-dark);
+}
+.accordion-item.theme-dark .accordion-header h3,
+.accordion-item.theme-dark .accordion-header .material-symbols-outlined,
+.accordion-item.theme-dark .accordion-content p {
+  color: var(--color-background); /* letra branca */
+}
+
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accordion-header h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.accordion-item.open .accordion-content {
+  max-height: 1000px;
+  padding-top: 16px;
+}
+
+.accordion-content p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+}

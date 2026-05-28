@@ -1,0 +1,75 @@
+/* --- HEADER DA FICHA --- */
+.profile-page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Seta coladinha no título */
+  margin-bottom: 24px;
+}
+
+.profile-page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--color-secondary-dark);
+}
+
+.btn-voltar-inline {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--color-secondary-dark);
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-voltar-inline:hover {
+  color: var(--color-primary);
+}
+
+.btn-voltar-inline .material-symbols-outlined {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* --- DOCUMENTOS LIST --- */
+.documents-section {
+  margin-top: 24px;
+}
+
+.documentos-lista-detalhe {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-item-view {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+}
+
+.doc-icon-view {
+  font-size: 24px;
+  color: #9ca3af;
+}
+
+.doc-info-view {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-info-view strong {
+  font-size: 14px;
+  color: var(--color-secondary-dark);
+}
+
+.doc-info-view span {
+  font-size: 12px;
+  color: var(--color-gray);
+  margin-top: 4px;
+}

@@ -1,0 +1,131 @@
+/* Container que ocupa 100% da tela sem margens */
+.login-page-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-background-light); /* Fundo da direita */
+}
+
+/* --- LADO ESQUERDO (Ilustração) --- */
+.login-left-panel {
+  flex: 1;
+  max-width: 50%;
+  /* Cor extraída do seu mockup */
+  background-color: #929ea8;
+  /* A curva arredondada que separa as telas */
+  border-radius: 0 48px 48px 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+  z-index: 2;
+}
+
+.login-logo-wrapper {
+  padding: 48px 64px;
+}
+
+.login-logo {
+  height: 32px;
+  display: block;
+}
+
+.login-illustration-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-illustration {
+  max-width: 80%;
+  height: auto;
+}
+
+/* --- LADO DIREITO (Formulário) --- */
+.login-right-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-form-box {
+  width: 100%;
+  max-width: 400px; /* Mantém o formulário com um tamanho elegante */
+}
+
+.login-form-box h1 {
+  font-size: 32px;
+  color: var(--color-secondary-dark);
+  margin: 0 0 40px 0;
+  font-weight: 700;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.login-input-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-secondary-dark);
+  margin-bottom: 8px;
+}
+
+/* Input estilo Pílula exclusivo do Login */
+.login-custom-input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 50px;
+  border: 1px solid var(--color-secondary-dark);
+  background-color: #ffffff;
+  color: var(--color-secondary-dark);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+/* O estado de Focus Laranja que você desenhou! */
+.login-custom-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.1); /* Brilho suave por fora */
+}
+
+.login-custom-input::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.login-forgot-password {
+  text-align: right;
+  margin-top: -12px;
+  margin-bottom: 32px;
+}
+
+.login-forgot-password a {
+  font-size: 13px;
+  color: var(--color-secondary-dark);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.login-forgot-password a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.login-action-wrapper {
+  display: flex;
+  justify-content: flex-end; /* Alinha o botão à direita */
+}

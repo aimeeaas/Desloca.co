@@ -1,0 +1,79 @@
+:root {
+  /* =========================================
+     Cores da Marca (Originais)
+     ========================================= */
+  --color-primary: #ff6500;
+  --color-primary-dark: #c5550c;
+
+  /* =========================================
+     Cores Secundárias (Originais)
+     ========================================= */
+  --color-secondary-light: #274c75;
+  --color-secondary: #1e3e62;
+  --color-secondary-dark: #163054;
+
+  /* =========================================
+     Fundos e Bases (Originais)
+     ========================================= */
+  --color-background-light: #fcfcfc;
+  --color-background: #f6f6f6;
+  --color-background-dark: #ebebeb;
+
+  /* =========================================
+     Textos e Neutros (Originais)
+     ========================================= */
+  --color-gray: #7f7f7f;
+  --color-black: #292929;
+
+  /* =========================================
+     Variáveis Novas
+     ========================================= */
+  --color-bg-modal: #f4f5f7;
+  --color-border-input: #c2c9d1;
+  --color-border-dashed: #cccccc;
+  --color-danger: #ef4444;
+  --color-overlay: rgba(
+    0,
+    0,
+    0,
+    0.6
+  ); /* cor exata do fundo escuro dos modais */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+/* =========================================
+   CLASSES GLOBAIS DE ESTRUTURA
+   ========================================= */
+
+/* Classe unificada para evitar repetição nos arquivos de cada página */
+.page-container {
+  color: var(--color-secondary-dark);
+  max-width: 1250px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 40px);
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: -40px;
+  position: relative;
+  right: 120px; /* Compensa a margem da sidebar */
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}

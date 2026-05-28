@@ -1,0 +1,211 @@
+.perfil-content {
+  display: grid;
+  grid-template-columns: 2.4fr 1fr;
+  gap: 40px;
+}
+
+/* CARDS GERAIS */
+.perfil-card,
+.side-card {
+  border-radius: 28px;
+  padding: 28px 40px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.03);
+  margin-bottom: 24px;
+}
+
+.side-card {
+  max-width: 300px;
+}
+
+.perfil-card,
+.light-card {
+  background-color: #ffffff;
+}
+
+.dark-card {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+}
+
+/* DIVISÓRIAS */
+.card-divider {
+  border: none;
+  border-top: 1px solid var(--color-border-dashed);
+  margin: 16px 0;
+}
+
+.dark-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* INTRO (FOTO E NOME) */
+.user-intro {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.avatar-wrapper {
+  position: relative;
+}
+
+.avatar-circle {
+  width: 100px;
+  height: 100px;
+  background-color: #fcece3; /* Cor específica do fundo do avatar */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 45px;
+  overflow: hidden;
+}
+
+.edit-avatar-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.user-name-info {
+  flex: 1;
+}
+
+.user-name-info h2 {
+  font-size: 22px;
+  margin: 0;
+  color: var(--color-secondary-dark);
+}
+
+.user-name-info p {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  color: var(--color-secondary);
+}
+
+/* INFORMAÇÕES E ENDEREÇO */
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-secondary-dark);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 24px;
+  column-gap: 30px;
+  margin-top: 20px;
+}
+
+.info-field label {
+  display: block;
+  font-size: 14px;
+  color: var(--color-gray);
+  margin-bottom: 4px;
+}
+
+.info-field p {
+  margin: 0;
+  font-size: 18px;
+  color: var(--color-secondary-dark);
+  font-weight: 500;
+}
+
+.info-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Evita que o item estique verticalmente */
+  width: 100%;
+}
+
+/* Para evitar que a div que envolve o seu componente <Input /> crie margens extras */
+.info-field > div {
+  width: 100%;
+  margin-bottom: 0 !important;
+}
+
+/* ASIDE (COLUNA DA DIREITA) */
+.perfil-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dark-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dark-card p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.dark-card span {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* PRÓXIMA VIAGEM */
+.trip-card .orange-text {
+  color: var(--color-primary);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.trip-card p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-secondary-dark);
+}
+
+.trip-card span {
+  font-size: 14px;
+  color: var(--color-gray);
+}
+
+/* BOTÕES DE AÇÃO */
+.actions-card {
+  padding: 16px 36px;
+}
+
+.action-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-secondary-dark);
+  cursor: pointer;
+}
+
+.action-btn .material-symbols-outlined {
+  font-size: 18px;
+  color: var(--color-secondary-dark);
+}
+
+/* NOVO: Classe para fazer a foto enviada preencher o círculo corretamente */
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,0 +1,45 @@
+.acoes-reembolso {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Estilização específica para os botões de Aprovar/Rejeitar que não usamos em outras telas */
+.acoes-reembolso .btn-acao:not(:disabled):hover {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}
+
+.acoes-reembolso .btn-acao:disabled {
+  cursor: not-allowed;
+}
+
+/* Adicione a classe exata que sua tabela gera. Geralmente é uma dessas: */
+.REJEITADO,
+.status-rejeitado,
+.badge-rejeitado {
+  background-color: #fee2e2 !important;
+  color: #ef4444 !important; /* Vermelho vivo */
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* visu */
+.mock-file-view {
+  background-color: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mock-file-view p {
+  font-weight: bold;
+  color: var(--color-secondary-dark);
+}

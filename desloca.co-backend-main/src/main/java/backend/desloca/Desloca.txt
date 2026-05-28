@@ -1,0 +1,41 @@
+Sistema é responsável por gerenciar viagens corporativas dentro de uma empresa. 
+Precisamos do CRUD de quatro entidades principais: usuário, viagem, documento e despesa. Os relacionamentos entre elas são:
+Um usuário pode ter várias viagens. Uma viagem pode ter vários usuários. 
+Um usuário pode gerenciar vários funcionários. Um usuário é gerenciado por um gestor.
+Um usuário pode ser responsável por várias viagens. Uma viagem possui apenas um responsável. 
+Um usuário pode ter vários documentos. Um documento pertence a um usuário.
+Um usuário pode ter várias despesas. Uma despesa pertence a um usuário.
+Uma viagem pode ter várias despesas. Uma despesa pertence a uma viagem.
+
+O sistema deve permitir login do usuário e reconhecer seu papél para alterar a exibição das páginas e acesso a métodos de acordo com a autorização
+O sistema deve armazenar os documentos e comprovantes dos usuários na estrutura: uploads/documentos/{id_colaborador} e uploads/comprovantes/{id_colaborador}
+O sistema deve salvar o caminho do arquivo como uploads/documentos_ou_comprovantes/{id_colaborador}/{nome_documento_id}
+
+Existem três papéis dentro do sistema:
+Colaborador:
+    Pode ver em quais viagens está incluido, tanto as que já acabaram quanto as que estão por vir. Pode ver o destino, data ínicio e fim, o nome do responsável pela viagem, status e detalhes (políticas, outros colaboradores)
+    Não pode adicionar ou deleter viagens.
+    Deve poder ver em sua tela inicial a sua próxima viagem e quantidade de despesas suas que estão pendentes.
+    Pode ver suas despesas adicionadas: id da viagem, data, categoria, descrição, valor, status. Pode fazer upload de despesas, preenchendo formulário com informações + upload de arquivo comprovante. Pode excluir despesas.
+    Pode ver e realizar uploads de documentos. pode ver o tipo do documento, data de vencimento, status, exigência + upload do arquivo. 
+    Pode ver seu perfil, com seu nome, nome do seu gerente, seu papel, telefone, ursername, email, data nascimento, endereço. 
+    [adicionar apenas se der tempo: pode alterar seu telefone e senha]
+
+Gestor:
+    Na sua tela inicial deve ver a dashboard com apenas informações de sua EQUIPE (ou seja, colaboradores que o tem como gestor): com o total de despesas por categoria, reembolsos pendentes, viagens ativas, quantidade de usuários cadastrados, top5 viagens próximas, gasto total (apenas despesas aprovadas), top 5 viajantes por quantidad de viagens
+    Pode cadastrar viagens, colocando destinos, datas, entre outras informações, e vincular colaboradores e um responsável. Pode editar viagens.
+    Pode ver pedidos de reembolsos das despesas dos funcionários e escolher aprovar ou descartar. Pode ver o comprovante de tal reembolso e seu valor.
+    Pode visualizar todos os usuários cadastrados e suas informações pessoais e a quantidade de viagens que ele participou.
+    Pode ver seu perfil, mesma coisa que colaborador.
+
+Admin
+    Na sua tela inicial deve ver a dashboard: com o total de despesas por categoria, reembolsos pendentes, viagens ativas, quantidade de usuários cadastrados, top5 viagens próximas, gasto global (apenas despesas aprovadas), top 5 viajantes por quantidad de viagens
+    Pode cadastrar viagens, colocando destinos, datas, entre outras informações, e vincular colaboradores e um responsável. Pode editar viagens.
+    Pode ver pedidos de reembolsos das despesas dos funcionários e escolher aprovar ou descartar. Pode ver o comprovante de tal reembolso e seu valor.
+    Pode visualizar todos os usuários cadastrados e suas informações pessoais e a quantidade de viagens que ele participou.
+    Pode ver seu perfil, mesma coisa que colaborador.
+    Pode inativar usuários.
+
+    
+
+

@@ -1,0 +1,44 @@
+.custom-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.custom-form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-secondary-dark);
+}
+
+.custom-input,
+.custom-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-bottom: 2px solid var(--color-secondary-dark);
+  border-radius: 16px;
+  font-size: 14px;
+  background-color: var(--color-background-light);
+  color: var(--color-secondary-dark);
+  box-sizing: border-box;
+  outline: none;
+  transition: border-bottom-color 0.2s;
+  font-family: inherit;
+}
+
+.custom-input:focus,
+.custom-select:focus {
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='%231c2b44'%3E%3Cpath d='M0 0 L10 0 L5 6 Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}

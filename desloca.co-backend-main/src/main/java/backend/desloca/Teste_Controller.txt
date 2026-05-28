@@ -1,0 +1,181 @@
+AUTORIZAÇÃO CONTROLLER
+auth/login - POST OK
+teste: mariana + 123, beatriz + 123, joao + 123
+{
+  "username": "admin",
+  "senha": "123"
+}
+auth/registo - POST - RETIRADO
+auth/me - GET - RETIRADO
+
+DESPESA CONTROLLER
+/api/despesas - POST - NÃO TESTADA
+Colocar id do usuário na header
+Json + file
+
+/api/despesas - GET - OK
+esta rota dá para testar dos seguintes jeitos também:
+http://localhost:8080/api/despesas?viagemId=1&usuarioId=3
+http://localhost:8080/api/despesas?viagemId=1
+http://localhost:8080/api/despesas?usuarioId=2
+
+/api/despesas/id - GET - OK
+/api/despesas/id/comprovante - GET - NÃO TESTADA
+/api/despesas/{id}/status?novoStatus=APROVADO ou REJEITADO- PATCH - OK
+/api/despesas/id - DELETE - OK
+falta = atualizar detalhes - OK
+/api/despesas/usuarioId - TROCAR NOME ROTA
+/api/despesas/equipe/gestorId - OK 
+
+
+DOCUMENTO CONTROLLER
+/api/documentos/upload - POST - NÃO TESTADA
+documento File, usuarioId e docDados
+
+/api/documentos/usuarioId - OK, vem só os nomes
+/api/documentos/meus/usuarioId - OK
+/api/documentos/download/id - NÃO TESTADA
+/api/documentos/equipe/2 - OK
+/api/documentos/id - PUT - OK apenas o nome não está atualizando...
+
+USUÁRIO CONTROLLER
+/api/usuarios - POST - OK
+/api/usuarios - GET - OK
+/api/usuarios/id - GET - OK
+/api/usuaarios/email/{email - OK 
+/api/usuarios/{gestorId}/subordinados - OK
+/api/usuários/delete
+/api/usuários/update/id - PUT não testado OK
+/api/usuários/perfil -> erro 500 porque não consegue inicializar viagens
+
+VIAGEM CONTROLLER
+/api/viagens/ - POST OK
+/api/viagens/ - GET OK 
+/api/viagens/id - GET OK
+/api/viagens/usuário/id - GET: pega as que eu participo OK
+/api/viagens/próxima - precisa adicionar mais viagens para testar
+/api/viagens/gestor/id - GET OK
+/api/viagens/id/participantes - GET OK
+/api/viagens/ - OK
+/api/viagens/ - DELETE - não pode ser feita pq viola Keys, não me preocupar por enquanto
+/api/viagens/{id}?status=ADIADA / EM_ANDAMENTO / ETC - OK
+/api/viagens/{id}/participantes/{usuarioId} - PUT (adicionar) OK
+/api/viagens/{id}/participantes/{usuarioId} - DELETE (remover) OK
+
+DASHBOARD
+/api/dashboard/usuarioId
+teste: 1 = admin
+teste: 2 = gestor
+teste: 3 = colaborador
+
+{
+  "role": "ADMIN",
+  "gastoGlobalEmpresa": 4221.40,
+  "gastoGlobalAprovado": 845.00,
+  "totalViagensAtivasEmpresa": 2,
+  "reembolsosPendentesGlobais": 5,
+  "despesasPorCategoriaGlobal": {
+    "TRANSPORTE": 695.00,
+    "ALIMENTACAO": 150.00
+  },
+  "totalGastoEquipe": null,
+  "totalGastoEquipeAprovado": null,
+  "reembolsosPendentesEquipe": null,
+  "despesasPorCategoriaEquipe": null,
+  "despesasPendentes": null,
+  "proximaViagem": null,
+  "topColaboradoresViajantes": [
+    {
+      "usuarioId": 2,
+      "nome": "Mariana Souza",
+      "totalViagens": 2
+    },
+    {
+      "usuarioId": 3,
+      "nome": "João Silva",
+      "totalViagens": 1
+    },
+    {
+      "usuarioId": 4,
+      "nome": "BeatrizzzCruz",
+      "totalViagens": 1
+    }
+  ],
+  "proximasViagensEquipe": null
+}
+
+{
+  "role": "GESTOR",
+  "gastoGlobalEmpresa": null,
+  "gastoGlobalAprovado": null,
+  "totalViagensAtivasEmpresa": null,
+  "reembolsosPendentesGlobais": null,
+  "despesasPorCategoriaGlobal": null,
+  "totalGastoEquipe": 1911.40,
+  "totalGastoEquipeAprovado": 695.00,
+  "reembolsosPendentesEquipe": 3,
+  "despesasPorCategoriaEquipe": {
+    "TRANSPORTE": 695.00
+  },
+  "despesasPendentes": null,
+  "proximaViagem": null,
+  "topColaboradoresViajantes": [
+    {
+      "usuarioId": 3,
+      "nome": "João Silva",
+      "totalViagens": 1
+    },
+    {
+      "usuarioId": 4,
+      "nome": "BeatrizzzCruz",
+      "totalViagens": 1
+    }
+  ],
+  "proximasViagensEquipe": [
+    {
+      "viagemId": 1,
+      "destino": "Rio de Janeiro - RJ",
+      "dataInicio": "2026-06-10T08:00:00",
+      "dataFim": "2026-06-15T18:00:00",
+      "usuarioId": 2,
+      "usuarioNome": "Mariana Souza"
+    },
+    {
+      "viagemId": 2,
+      "destino": "Florianópolis - SC",
+      "dataInicio": "2026-07-20T09:00:00",
+      "dataFim": "2026-07-23T17:00:00",
+      "usuarioId": 2,
+      "usuarioNome": "Mariana Souza"
+    }
+  ]
+}
+
+{
+  "role": "COLABORADOR",
+  "gastoGlobalEmpresa": null,
+  "gastoGlobalAprovado": null,
+  "totalViagensAtivasEmpresa": null,
+  "reembolsosPendentesGlobais": null,
+  "despesasPorCategoriaGlobal": null,
+  "totalGastoEquipe": null,
+  "totalGastoEquipeAprovado": null,
+  "reembolsosPendentesEquipe": null,
+  "despesasPorCategoriaEquipe": null,
+  "despesasPendentes": 1,
+  "proximaViagem": {
+    "viagemId": 1,
+    "destino": "Rio de Janeiro - RJ",
+    "dataInicio": "2026-06-10T08:00:00",
+    "dataFim": "2026-06-15T18:00:00",
+    "usuarioId": 2,
+    "usuarioNome": "Mariana Souza"
+  },
+  "topColaboradoresViajantes": null,
+  "proximasViagensEquipe": null
+}
+
+
+sem método de trocar senha por enquanto
+método de atualizar usuário é meio limitado (apenas cargo, nome, telefone e endereço)
+
