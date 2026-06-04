@@ -17,6 +17,7 @@ const Dashboard = () => {
       try {
         const data = await api(`/api/dashboard/${userId}`);
         setDashboardData(data);
+        console.log(data);
       } catch (error) {
         console.error("Erro ao buscar dashboard:", error);
       } finally {
@@ -96,6 +97,13 @@ const Dashboard = () => {
                   : dashboardData.totalGastoEquipe,
               )}
             </h3>
+            <h4> (aprovados: 
+              {formatarMoeda(
+                isAdmin
+                  ? dashboardData.gastoGlobalAprovado
+                  : dashboardData.totalGastoEquipeAprovado,
+              )})
+            </h4>
           </div>
         </div>
 

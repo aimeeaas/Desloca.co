@@ -26,6 +26,7 @@ const Usuarios = () => {
   const navigate = useNavigate();
 
   const [usuarios, setUsuarios] = useState([]);
+  const [gestores, setGestores] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [idParaExcluir, setIdParaExcluir] = useState(null);
@@ -41,6 +42,7 @@ const Usuarios = () => {
     dataNascimento: "",
     cargo: "",
     status: "ATIVO",
+    gestorId: "",
   };
   const [formData, setFormData] = useState(estadoInicialForm);
 
@@ -66,8 +68,20 @@ const Usuarios = () => {
     }
   };
 
+  const carregarGestores = async () => {
+    try {
+      // Busca todos os usuários com role GESTOR
+      const data = await api("/api/usuarios");
+      const apenasGestores = data.filter((u) => u.role === "GESTOR") || [];
+      setGestores(apenasGestores);
+    } catch (err) {
+      console.error("Erro ao carregar gestores:", err);
+    }
+  };
+
   useEffect(() => {
     carregarUsuarios();
+    carregarGestores();
   }, []);
 
   const limparFormulario = () => setFormData(estadoInicialForm);
@@ -97,7 +111,7 @@ const Usuarios = () => {
             dataNascimento: formData.dataNascimento || null,
             endereco: "",
             role: formData.nivel ? formData.nivel.toUpperCase() : "COLABORADOR",
-            gestorId: null,
+            gestorId: formData.gestorId ? Number(formData.gestorId) : null,
           }),
         });
       }
@@ -307,6 +321,23 @@ const Usuarios = () => {
                   <option value="COLABORADOR">Colaborador</option>
                   <option value="GESTOR">Gestor</option>
                   <option value="ADMIN">Administrador</option>
+                </Select>
+              )}
+              {!formData.id && formData.nivel === "COLABORADOR" && (
+                <Select
+                  label="Gestor Responsável*"
+                  value={formData.gestorId}
+                  onChange={(e) =>
+                    setFormData({ ...formData, gestorId: e.target.value })
+                  }
+                  style={{ flexGrow: 1, marginBottom: 0 }}
+                >
+                  <option value="">Selecione...</option>
+                  {gestores.map((g) => (
+                    <option key={g.id} value={g.id}>
+                      {g.nome}
+                    </option>
+                  ))}
                 </Select>
               )}
             </div>

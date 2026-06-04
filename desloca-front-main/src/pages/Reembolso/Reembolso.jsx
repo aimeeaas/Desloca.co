@@ -4,7 +4,6 @@ import Modal from "../../components/UI/Modal";
 import Button from "../../components/UI/Button";
 import Select from "../../components/UI/Select";
 import Input from "../../components/UI/Input";
-import Badge from "../../components/UI/Badge";
 import "./Reembolso.css";
 import { api, getUserId } from "../../services/api";
 
@@ -24,7 +23,8 @@ const formatarMoeda = (valor) =>
 const Reembolso = () => {
   const userRole = localStorage.getItem("userRole") || "colaborador";
   const userId = getUserId();
-  const hasPrivileges = userRole === "gestor" || userRole === "admin";
+  const hasPrivileges = userRole === "gestor";
+  const isAdmin = userRole === "admin";
 
   const [reembolsos, setReembolsos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -55,6 +55,7 @@ const Reembolso = () => {
     try {
       let endpoint;
       if (hasPrivileges) endpoint = `/api/despesas/equipe/${userId}`;
+      else if(isAdmin) endpoint = `/api/despesas`;
       else endpoint = `/api/despesas/me/${userId}`;
       const data = await api(endpoint);
       const mapeado = (data || []).map((d) => ({
@@ -137,7 +138,7 @@ const Reembolso = () => {
           <span className="material-symbols-outlined">visibility</span>
         </button>
 
-        {hasPrivileges && (
+        {(hasPrivileges || isAdmin) && (
           <>
             <button
               className="btn-acao"
@@ -204,8 +205,7 @@ const Reembolso = () => {
       }
 
       return matchBusca && matchStatus && matchData && matchValor;
-    })
-    .map((r) => ({ ...r, status: <Badge status={r.status} /> }));
+    });
 
   if (loading) {
     return (

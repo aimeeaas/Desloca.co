@@ -31,6 +31,9 @@ public class DocumentoController {
             @RequestHeader("usuarioId") Long usuarioId,
             @RequestPart("docDados") DocumentoCriarDTO dto
     ){
+        System.out.println("[DocumentoController] POST /upload - usuarioId=" + usuarioId
+                + ", tipo=" + dto.tipoDocumento() + ", arquivo=" + (documento != null ? documento.getOriginalFilename() : "null")
+                + ", vencimento=" + dto.vencimento());
         try {
             Documento docDados = new Documento();
             docDados.setVencimento(dto.vencimento());
@@ -38,6 +41,7 @@ public class DocumentoController {
             docDados.setTipoDocumento(dto.tipoDocumento());
 
             Documento documentoSalvo = documentoService.salvarArquivoFisicoeLogico(documento, docDados, usuarioId);
+            System.out.println("[DocumentoController] Documento salvo com id=" + documentoSalvo.getId());
             DocumentoResponseDTO responseDTO = new DocumentoResponseDTO(
                     documentoSalvo.getId(),
                     documentoSalvo.getNomeArquivoOriginal(),
@@ -47,8 +51,10 @@ public class DocumentoController {
             );
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
         } catch (RuntimeException e) {
+            System.out.println("[DocumentoController] ERRO Runtime: " + e.getMessage());
             return ResponseEntity.badRequest().build();
         } catch (IOException e) {
+            System.out.println("[DocumentoController] ERRO IOException: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }

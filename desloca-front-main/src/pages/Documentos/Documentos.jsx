@@ -8,6 +8,12 @@ import Select from "../../components/UI/Select";
 import Modal from "../../components/UI/Modal";
 import { api, getUserId } from "../../services/api";
 
+const formatarDataBr = (isoDate) => {
+  if (!isoDate) return "-";
+  const [ano, mes, dia] = isoDate.split("-");
+  return `${dia}/${mes}/${ano}`;
+};
+
 const Documentos = () => {
   // Lista inicial atualizada com os nomes oficiais da Aimee
   const [documentos, setDocumentos] = useState([
@@ -60,8 +66,20 @@ const Documentos = () => {
     const carregar = async () => {
       try {
         const userId = getUserId();
-        const data = await api(`/api/documentos/meus/${userId}`);
+        const data = (await api(`/api/documentos/meus/${userId}`)) || [];
         setDocumentosBack(data); // DocumentoResponseDTO[]
+        setDocumentos((prev) =>
+          prev.map((doc) => {
+            const docBack = data.find((d) => d.tipoDocumento === doc.documento);
+            return docBack
+              ? {
+                  ...doc,
+                  vencimento: formatarDataBr(docBack.vencimento),
+                  status: "CONCLUIDO",
+                }
+              : doc;
+          }),
+        );
       } catch (err) {
         console.error("Erro ao carregar documentos:", err);
       }
@@ -125,6 +143,17 @@ const Documentos = () => {
   };
 
   const handleSalvarDocumento = async () => {
+    if (!novoDocumentoNome) {
+      alert("Selecione o tipo de documento.");
+      return;
+    }
+
+    // Se está editando, não precisa de arquivo
+    if (!idEditando && !arquivoPendente) {
+      alert("Nenhum arquivo selecionado.");
+      return;
+    }
+
     try {
       const userId = getUserId();
       const obrigatorios = [
@@ -142,32 +171,82 @@ const Documentos = () => {
         obrigatorio: obrigatorios.includes(novoDocumentoNome),
       };
 
-      const formData = new FormData();
-      formData.append("documento", arquivoPendente);
-      formData.append(
-        "docDados",
-        new Blob([JSON.stringify(docDTO)], { type: "application/json" }),
-      );
+      // Se está editando (idEditando preenchido)
+      if (idEditando) {
+        console.log("[Documentos] Atualizando documento id=" + idEditando, docDTO);
+        
+        const docBack = documentosBack.find(
+          (d) => d.tipoDocumento === documentos.find((doc) => doc.id === idEditando)?.documento
+        );
 
-      await fetch("http://localhost:8080/api/documentos/upload", {
-        method: "POST",
-        headers: { usuarioId: userId },
-        body: formData,
-      });
+        if (docBack) {
+          const response = await fetch(
+            `http://localhost:8080/api/documentos/${docBack.id}`,
+            {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(docDTO),
+            }
+          );
 
-      // Atualiza checklist local
-      setDocumentos((prev) =>
-        prev.map((doc) =>
-          doc.documento === novoDocumentoNome
-            ? {
-                ...doc,
-                vencimento: novoVencimento || "-",
-                status: "CONCLUIDO",
-                arquivoFisico: arquivoPendente,
-              }
-            : doc,
-        ),
-      );
+          console.log("[Documentos] PUT response status:", response.status);
+          if (!response.ok) {
+            const text = await response.text();
+            console.error("[Documentos] PUT erro body:", text);
+            throw new Error(`Erro ${response.status}: ${text}`);
+          }
+
+          // Atualiza checklist local
+          setDocumentos((prev) =>
+            prev.map((doc) =>
+              doc.id === idEditando
+                ? {
+                    ...doc,
+                    vencimento: novoVencimento || "-",
+                    status: "CONCLUIDO",
+                  }
+                : doc,
+            ),
+          );
+        }
+      } else {
+        // Nova upload (POST)
+        console.log("[Documentos] Enviando novo upload:", docDTO, "arquivo:", arquivoPendente.name);
+
+        const formData = new FormData();
+        formData.append("documento", arquivoPendente);
+        formData.append(
+          "docDados",
+          new Blob([JSON.stringify(docDTO)], { type: "application/json" }),
+        );
+
+        const response = await fetch("http://localhost:8080/api/documentos/upload", {
+          method: "POST",
+          headers: { usuarioId: userId },
+          body: formData,
+        });
+
+        console.log("[Documentos] POST response status:", response.status);
+        if (!response.ok) {
+          const text = await response.text();
+          console.error("[Documentos] POST erro body:", text);
+          throw new Error(`Erro ${response.status}: ${text}`);
+        }
+
+        // Atualiza checklist local
+        setDocumentos((prev) =>
+          prev.map((doc) =>
+            doc.documento === novoDocumentoNome
+              ? {
+                  ...doc,
+                  vencimento: novoVencimento || "-",
+                  status: "CONCLUIDO",
+                  arquivoFisico: arquivoPendente,
+                }
+              : doc,
+          ),
+        );
+      }
 
       // Recarrega lista do back
       const data = await api(`/api/documentos/meus/${userId}`);

@@ -52,6 +52,7 @@ const Viagens = () => {
     responsavelNome: "",
     participantes: [],
     informacoes: "",
+    status: "PLANEJADA",
   };
   const [formData, setFormData] = useState(estadoInicialForm);
 
@@ -127,7 +128,10 @@ const Viagens = () => {
       destino: formData.destino,
       dataInicio: formatarDataParaAPI(formData.dataInicio),
       dataFim: formatarDataParaAPI(formData.dataFim),
-      status: "PLANEJADA",
+      status: formData.status || "PLANEJADA",
+      participantesIds: formData.participantes
+        .map((p) => Number(p.id))
+        .filter(Boolean),
       politicasViagem: formData.informacoes,
       usuarioResponsavelId: responsavelId,
     };
@@ -139,15 +143,10 @@ const Viagens = () => {
           body: JSON.stringify(dadosParaEnviar),
         });
       } else {
-        const nova = await api("/api/viagens", {
+        await api("/api/viagens", {
           method: "POST",
           body: JSON.stringify(dadosParaEnviar),
         });
-        for (const p of formData.participantes) {
-          await api(`/api/viagens/${nova.id}/participantes/${p.id}`, {
-            method: "PUT",
-          });
-        }
       }
 
       let endpoint;
@@ -178,6 +177,7 @@ const Viagens = () => {
         return u ? { id: u.id, nome: u.nome } : { id: null, nome };
       }),
       informacoes: v.politicasViagem || "",
+      status: v.status || "PLANEJADA",
     });
     setIsModalOpen(true);
   };
@@ -257,6 +257,7 @@ const Viagens = () => {
         {hasPrivileges && (
           <Button
             variant="primary"
+            type="button"
             onClick={() => {
               limparFormulario();
               setIsModalOpen(true);
@@ -343,6 +344,20 @@ const Viagens = () => {
                 ))}
             </Select>
           )}
+
+          <Select
+            label="Status da Viagem"
+            value={formData.status}
+            onChange={(e) =>
+              setFormData({ ...formData, status: e.target.value })
+            }
+          >
+            <option value="PLANEJADA">Planejada</option>
+            <option value="EM_ANDAMENTO">Em andamento</option>
+            <option value="CONCLUIDA">Concluída</option>
+            <option value="CANCELADA">Cancelada</option>
+            <option value="ADIADA">Adiada</option>
+          </Select>
 
           <div className="textarea-container">
             <label>Informações Adicionais (Regras, Acomodação)</label>

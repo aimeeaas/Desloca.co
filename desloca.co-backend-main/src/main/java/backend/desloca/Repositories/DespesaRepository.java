@@ -10,8 +10,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public interface DespesaRepository extends JpaRepository<Despesa, Long> {
-    // filtrar por viagem, por id, por statuts
-
     @Query("SELECT d from Despesa d WHERE d.usuario.id = :usuarioId")
     List<Despesa> findByUsuarioId(Long usuarioId);
     @Query("SELECT d from Despesa d WHERE d.usuario.id = :idUsuario AND d.viagem.id = :idViagem")
@@ -20,10 +18,8 @@ public interface DespesaRepository extends JpaRepository<Despesa, Long> {
     List<Despesa> findByViagem(Long idViagem);
     @Query("SELECT d from Despesa d WHERE d.statusReembolso = :status")
     List<Despesa> findByStatus(@Param("status") StatusReembolso status);
-
     @Query("SELECT d from Despesa d WHERE d.usuario.gestor.id = :gestorId")
     List<Despesa> findByGestorId(@Param("gestorId") Long gestorId);
-
     @Query("SELECT COALESCE(SUM(d.valor), 0) FROM Despesa d")
     BigDecimal somarGastoTotal();
 

@@ -31,6 +31,8 @@ public class Despesa {
 
     private String comprovante;
 
+    private String tipoArquivo;
+
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
     private CategoriaDespesa categoria;

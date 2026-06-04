@@ -95,6 +95,7 @@ public class ViagemController {
         try {
             validarDto(dto);
             Viagem dadosNovos = new Viagem();
+            dadosNovos.setUsuarios(null);
             converterParaEntidade(dto, dadosNovos);
 
             Viagem atualizada = viagemService.atualizar(id, dadosNovos);
@@ -158,6 +159,14 @@ public class ViagemController {
             Usuario responsavel = usuarioService.buscarPorId(dto.usuarioResponsavelId())
                     .orElseThrow(() -> new RuntimeException("Usuário responsável não encontrado"));
             viagem.setUsuarioResponsavel(responsavel);
+        }
+
+        if (dto.participantesIds() != null) {
+            List<Usuario> participantes = dto.participantesIds().stream()
+                    .map(usuarioId -> usuarioService.buscarPorId(usuarioId)
+                            .orElseThrow(() -> new RuntimeException("Participante não encontrado")))
+                    .toList();
+            viagem.setUsuarios(participantes);
         }
     }
 

@@ -13,5 +13,6 @@ public record DespesaResponseDTO (
     Long usuarioId,
     String usuario,
     String statusReembolso,
-    String comprovante
+    String comprovante,
+    String tipoArquivo
 ){}

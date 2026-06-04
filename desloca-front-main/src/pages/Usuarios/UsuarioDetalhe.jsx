@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Button from "../../components/UI/Button";
 import Badge from "../../components/UI/Badge";
 import Input from "../../components/UI/Input";
+import Select from "../../components/UI/Select";
+import Modal from "../../components/UI/Modal";
 import "../../pages/Perfil/Perfil.css";
 import "./UsuarioDetalhe.css";
 import { api } from "../../services/api";
+import { getUserId } from "../../services/api";
 
 const formatarData = (isoStr) => {
   if (!isoStr) return "-";
@@ -19,16 +22,48 @@ const roleParaLabel = (role) => {
   return mapa[(role || "").toUpperCase()] || role || "-";
 };
 
+const tiposDocumento = [
+  "Documento de IdentificaÃ§Ã£o (RG, CIN, CNH, RNE/RNM)",
+  "Passaporte",
+  "Visto",
+  "Comprovante de VacinaÃ§Ã£o",
+  "Passagem (bilhete aÃ©reo ou rodoviÃ¡rio)",
+  "Seguro Viagem (se fornecido pela empresa)",
+];
+
+const documentosObrigatorios = [
+  "Documento de IdentificaÃ§Ã£o (RG, CIN, CNH, RNE/RNM)",
+  "Passaporte",
+  "Comprovante de VacinaÃ§Ã£o",
+  "Passagem (bilhete aÃ©reo ou rodoviÃ¡rio)",
+];
+
+const mascaraData = (valor) => {
+  let v = valor.replace(/\D/g, "");
+  if (v.length > 8) v = v.slice(0, 8);
+  if (v.length >= 5) return `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+  if (v.length >= 3) return `${v.slice(0, 2)}/${v.slice(2)}`;
+  return v;
+};
+
 const UsuarioDetalhe = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const userRole = localStorage.getItem("userRole") || "gestor";
   const isAdmin = userRole === "admin";
+  const hasDocumentUpload = userRole === "admin" || userRole === "gestor";
+  const fileInputRef = useRef(null);
 
   const [usuario, setUsuario] = useState(null);
   const [proximaViagem, setProximaViagem] = useState(null);
+  const [documentos, setDocumentos] = useState([]);
+  const [viagensUsuario, setViagensUsuario] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
+  const [isModalDocumentoOpen, setIsModalDocumentoOpen] = useState(false);
+  const [arquivoDocumento, setArquivoDocumento] = useState(null);
+  const [tipoDocumento, setTipoDocumento] = useState("");
+  const [vencimentoDocumento, setVencimentoDocumento] = useState("");
 
   useEffect(() => {
     const fetchDados = async () => {
@@ -39,6 +74,17 @@ const UsuarioDetalhe = () => {
         ]);
         if (userData.status === "fulfilled") setUsuario(userData.value);
         if (viagemData.status === "fulfilled") setProximaViagem(viagemData.value);
+        // documentos e todas as viagens do usuário (para gestores/admin alterarem status)
+        try {
+          const [docs, viagens] = await Promise.all([
+            api(`/api/documentos/meus/${id}`),
+            api(`/api/viagens/usuario/${id}`),
+          ]);
+          setDocumentos(docs || []);
+          setViagensUsuario(viagens || []);
+        } catch (e) {
+          console.error("Erro ao carregar documentos/viagens do usuário:", e);
+        }
       } catch (err) {
         console.error("Erro ao carregar detalhes:", err);
       }
@@ -65,6 +111,40 @@ const UsuarioDetalhe = () => {
     }
     setIsEditing(!isEditing);
   };
+
+  const fecharModalDocumento = () => {
+    setIsModalDocumentoOpen(false);
+    setArquivoDocumento(null);
+    setTipoDocumento("");
+    setVencimentoDocumento("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const handleDownloadDocumento = async (docId, nomeArquivo) => {
+    try {
+      const token = localStorage.getItem("token");
+      const headers = {};
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+
+      const resp = await fetch(`http://localhost:8080/api/documentos/download/${docId}`, {
+        headers,
+      });
+      if (!resp.ok) throw new Error("Falha no download");
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nomeArquivo || `documento_${docId}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error("Erro ao baixar documento:", err);
+      alert("Erro ao baixar documento.");
+    }
+  };
+
 
   if (!usuario) {
     return (

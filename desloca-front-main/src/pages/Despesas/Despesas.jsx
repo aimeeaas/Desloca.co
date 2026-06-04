@@ -13,13 +13,17 @@ const Despesas = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [despesas, setDespesas] = useState([]);
+  const [viagens, setViagens] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [despesasComTipo, setDespesasComTipo] = useState([]); // Armazena dados originais com tipoArquivo
 
   useEffect(() => {
     const carregarDespesas = async () => {
       try {
         const userId = getUserId();
         const data = await api(`/api/despesas/me/${userId}`);
+        // Armazena dados originais com tipoArquivo
+        setDespesasComTipo(data);
         // Mapeia DespesaResponseDTO pro formato que a tabela já espera
         const mapeadas = data.map((d) => ({
           id: String(d.id),
@@ -30,6 +34,7 @@ const Despesas = () => {
           valor: `${d.moeda === "USD" ? "US$" : d.moeda === "EUR" ? "€" : "R$"} ${Number(d.valor).toFixed(2).replace(".", ",")}`,
           status: d.statusReembolso,
           comprovanteId: d.id, // guarda o id pra buscar o comprovante depois
+          tipoArquivo: d.tipoArquivo,
         }));
         setDespesas(mapeadas);
       } catch (err) {
@@ -38,7 +43,19 @@ const Despesas = () => {
         setLoading(false);
       }
     };
+
+    const carregarViagens = async () => {
+      try {
+        const userId = getUserId();
+        const data = await api(`/api/viagens/usuario/${userId}`);
+        setViagens(data || []);
+      } catch (err) {
+        console.error("Erro ao carregar viagens:", err);
+      }
+    };
+
     carregarDespesas();
+    carregarViagens();
   }, []);
 
   const [novaDescricao, setNovaDescricao] = useState("");
@@ -155,7 +172,29 @@ const Despesas = () => {
     return `${ano}-${mes}-${dia}T00:00:00`;
   };
 
+  const mapearDespesas = (data) =>
+    data.map((d) => ({
+      id: String(d.id),
+      idViagem: String(d.viagemId),
+      data: new Date(d.dataDespesa).toLocaleDateString("pt-BR"),
+      categoria: d.categoria,
+      descricao: d.descricao,
+      valor: `${d.moeda === "USD" ? "US$" : d.moeda === "EUR" ? "€" : "R$"} ${Number(d.valor).toFixed(2).replace(".", ",")}`,
+      status: d.statusReembolso,
+      comprovanteId: d.id,
+      tipoArquivo: d.tipoArquivo,
+    }));
+
   const handleSalvarDespesa = async () => {
+    if (!novaViagem) {
+      alert("Selecione uma viagem.");
+      return;
+    }
+    if (!novaCategoria) {
+      alert("Selecione uma categoria.");
+      return;
+    }
+
     try {
       const userId = getUserId();
       const despesaDTO = {
@@ -164,58 +203,45 @@ const Despesas = () => {
         dataDespesa: formatarDataParaAPI(novaData),
         valor: formatarValorParaAPI(novoValor),
         moeda: novaMoeda,
-        viagemId: parseInt(novaViagem) || null,
+        viagemId: Number(novaViagem),
       };
 
-      if (arquivoAnexado) {
-        // Com comprovante: multipart/form-data
+      console.log("[Despesas] Salvando:", despesaDTO, "arquivo:", arquivoAnexado?.name ?? "nenhum");
+
+      if (idEditando) {
+        // Edição: PUT aceita JSON simples
+        await api(`/api/despesas/${idEditando}`, {
+          method: "PUT",
+          body: JSON.stringify(despesaDTO),
+        });
+        console.log("[Despesas] PUT ok");
+      } else {
+        // Nova despesa: sempre multipart (backend só aceita multipart no POST)
         const formData = new FormData();
         formData.append(
           "despesa",
           new Blob([JSON.stringify(despesaDTO)], { type: "application/json" }),
         );
-        formData.append("comprovante", arquivoAnexado);
+        if (arquivoAnexado) {
+          formData.append("comprovante", arquivoAnexado);
+        }
 
-        const url = idEditando
-          ? `http://localhost:8080/api/despesas/${idEditando}`
-          : `http://localhost:8080/api/despesas`;
-        const method = idEditando ? "PUT" : "POST";
-
-        await fetch(url, {
-          method,
+        const response = await fetch("http://localhost:8080/api/despesas", {
+          method: "POST",
           headers: { usuarioId: userId },
           body: formData,
-          // SEM Content-Type aqui — o browser define o boundary do multipart sozinho
         });
-      } else {
-        // Sem comprovante: json normal via PUT (edição sem trocar arquivo)
-        if (idEditando) {
-          await api(`/api/despesas/${idEditando}`, {
-            method: "PUT",
-            body: JSON.stringify(despesaDTO),
-          });
-        } else {
-          await api("/api/despesas", {
-            method: "POST",
-            body: JSON.stringify(despesaDTO),
-          });
+        console.log("[Despesas] POST response status:", response.status);
+        if (!response.ok) {
+          const text = await response.text();
+          console.error("[Despesas] POST erro body:", text);
+          throw new Error(`Erro ${response.status}: ${text}`);
         }
       }
 
       // Recarrega a lista do back
-      const userId2 = getUserId();
-      const data = await api(`/api/despesas/me/${userId2}`);
-      const mapeadas = data.map((d) => ({
-        id: String(d.id),
-        idViagem: String(d.viagemId),
-        data: new Date(d.dataDespesa).toLocaleDateString("pt-BR"),
-        categoria: d.categoria,
-        descricao: d.descricao,
-        valor: `${d.moeda === "USD" ? "US$" : d.moeda === "EUR" ? "€" : "R$"} ${Number(d.valor).toFixed(2).replace(".", ",")}`,
-        status: d.statusReembolso,
-        comprovanteId: d.id,
-      }));
-      setDespesas(mapeadas);
+      const data = await api(`/api/despesas/me/${userId}`);
+      setDespesas(mapearDespesas(data));
       limparFormulario();
     } catch (err) {
       console.error("Erro ao salvar despesa:", err);
@@ -286,6 +312,7 @@ const Despesas = () => {
         <h1>Minhas Despesas</h1>
         <Button
           variant="primary"
+          type="button"
           onClick={() => {
             limparFormulario();
             setIsModalOpen(true);
@@ -339,7 +366,7 @@ const Despesas = () => {
           )}
         </div>
 
-        <form className="modal-form">
+        <form className="modal-form" onSubmit={(e) => e.preventDefault()}>
           <Input
             label="Descrição*"
             type="text"
@@ -383,17 +410,16 @@ const Despesas = () => {
             onChange={(e) => setNovaCategoria(e.target.value)}
           >
             <option value="">Selecione...</option>
-            <option value="Transporte">Transporte</option>
-            <option value="Hospedagem">Hospedagem</option>
-            <option value="Alimentação">Alimentação</option>
-            <option value="Passagens">Passagens</option>
-            <option value="Estacionamento">Estacionamento</option>
-            <option value="Pedágios">Pedágios</option>
-            <option value="Internet">Internet</option>
-            <option value="Taxas e Serviços extras">
-              Taxas e Serviços extras
-            </option>
-            <option value="Outros">Outros</option>
+            <option value="TRANSPORTE">Transporte</option>
+            <option value="HOSPEDAGEM">Hospedagem</option>
+            <option value="ALIMENTACAO">Alimentação</option>
+            <option value="SAUDE">Saúde</option>
+            <option value="PASSAGEM">Passagem</option>
+            <option value="ESTACIONAMENTO">Estacionamento</option>
+            <option value="PEDAGIO">Pedágio</option>
+            <option value="INTERNET">Internet</option>
+            <option value="TAXAS_SERVICOS">Taxas e Serviços</option>
+            <option value="OUTRO">Outro</option>
           </Select>
 
           <Select
@@ -401,16 +427,19 @@ const Despesas = () => {
             value={novaViagem}
             onChange={(e) => setNovaViagem(e.target.value)}
           >
-            <option value="">Selecione</option>
-            <option value="V-102">V-102</option>
-            <option value="V-103">V-103</option>
+            <option value="">Selecione...</option>
+            {viagens.map((v) => (
+              <option key={v.id} value={String(v.id)}>
+                #{v.id} — {v.destino}
+              </option>
+            ))}
           </Select>
 
           <div className="modal-actions-center">
-            <Button variant="outline" onClick={limparFormulario}>
+            <Button variant="outline" type="button" onClick={limparFormulario}>
               Cancelar
             </Button>
-            <Button variant="primary" onClick={handleSalvarDespesa}>
+            <Button variant="primary" type="button" onClick={handleSalvarDespesa}>
               Salvar Despesa
             </Button>
           </div>
@@ -448,7 +477,7 @@ const Despesas = () => {
 
             <div className="preview-despesa-comprovante-center">
               {previewUrl ? (
-                despesaSelecionada.arquivoFisico?.type.startsWith("image/") ? (
+                despesaSelecionada.tipoArquivo?.startsWith("image/") ? (
                   <img src={previewUrl} alt="Comprovante" />
                 ) : (
                   <iframe

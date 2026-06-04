@@ -27,23 +27,32 @@ public class DespesaController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<DespesaResponseDTO> criar(
             @RequestPart("despesa") DespesaCriarDTO dto,
-            @RequestPart("comprovante") MultipartFile comprovante,
+            @RequestPart(value = "comprovante", required = false) MultipartFile comprovante,
             @RequestHeader("usuarioId") Long usuarioId
     ){
+        System.out.println("[DespesaController] POST /api/despesas - usuarioId=" + usuarioId
+                + ", categoria=" + dto.categoria() + ", viagemId=" + dto.viagemId()
+                + ", valor=" + dto.valor() + ", comprovante=" + (comprovante != null && !comprovante.isEmpty() ? comprovante.getOriginalFilename() : "nenhum"));
         try {
-            // if (dto.categoria() == null || dto.categoria().isBlank()) {
-            //     throw new IllegalArgumentException("Categoria é obrigatória");
-            // }
-            // if (dto.viagemId() == null) {
-            //     throw new IllegalArgumentException("Id da viagem é obrigatório");
-            // }
-            // if (comprovante == null || comprovante.isEmpty()) {
-            //     throw new IllegalArgumentException("Comprovante não pode ficar vazio");
-            // }
+            if (dto.viagemId() == null) {
+                System.out.println("[DespesaController] ERRO: viagemId ausente");
+                return ResponseEntity.badRequest().build();
+            }
+            if (dto.categoria() == null || dto.categoria().isBlank()) {
+                System.out.println("[DespesaController] ERRO: categoria ausente");
+                return ResponseEntity.badRequest().build();
+            }
 
             despesaService.validarUsuarioNaViagem(usuarioId, dto.viagemId());
             CategoriaDespesa categoria = CategoriaDespesa.valueOf(dto.categoria().toUpperCase());
-            String caminhoDoArquivo = despesaService.salvarArquivoFisico(comprovante, usuarioId);
+
+            String caminhoDoArquivo = null;
+            String tipoArquivo = null;
+            if (comprovante != null && !comprovante.isEmpty()) {
+                caminhoDoArquivo = despesaService.salvarArquivoFisico(comprovante, usuarioId);
+                tipoArquivo = comprovante.getContentType();
+                System.out.println("[DespesaController] Comprovante salvo em: " + caminhoDoArquivo + ", tipo: " + tipoArquivo);
+            }
 
             Despesa despesa = new Despesa();
             despesa.setDescricao(dto.descricao());
@@ -51,15 +60,22 @@ public class DespesaController {
             despesa.setDataDespesa(dto.dataDespesa());
             despesa.setMoeda(dto.moeda());
             despesa.setComprovante(caminhoDoArquivo);
+            despesa.setTipoArquivo(tipoArquivo);
             despesa.setCategoria(categoria);
 
             Despesa d = despesaService.salvar(despesa, usuarioId, dto.viagemId());
+            System.out.println("[DespesaController] Despesa criada com id=" + d.getId());
 
             return ResponseEntity.status(HttpStatus.CREATED).body(converterParaDTO(d));
         } catch (IllegalArgumentException e) {
+            System.out.println("[DespesaController] ERRO IllegalArgument: " + e.getMessage());
             return ResponseEntity.badRequest().build();
         } catch (java.io.IOException e) {
+            System.out.println("[DespesaController] ERRO IOException: " + e.getMessage());
             return ResponseEntity.internalServerError().build();
+        } catch (RuntimeException e) {
+            System.out.println("[DespesaController] ERRO Runtime: " + e.getMessage());
+            return ResponseEntity.badRequest().build();
         }
     }
 
@@ -98,9 +114,26 @@ public class DespesaController {
         try {
             Despesa despesa = despesaService.buscarPorId(id);
             org.springframework.core.io.Resource resource = despesaService.prepararDownload(id);
+            
+            // Detecta o tipo correto do arquivo
+            String contentType = despesa.getTipoArquivo();
+            if (contentType == null || contentType.isEmpty()) {
+                // Fallback para tipos baseados em extensão
+                if (despesa.getComprovante().toLowerCase().endsWith(".pdf")) {
+                    contentType = "application/pdf";
+                } else if (despesa.getComprovante().toLowerCase().endsWith(".png")) {
+                    contentType = "image/png";
+                } else if (despesa.getComprovante().toLowerCase().endsWith(".jpg") 
+                        || despesa.getComprovante().toLowerCase().endsWith(".jpeg")) {
+                    contentType = "image/jpeg";
+                } else {
+                    contentType = "application/octet-stream";
+                }
+            }
+            
             return ResponseEntity.ok()
-                    .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"comprovante_" + despesa.getId() + "\"")
-                    .contentType(org.springframework.http.MediaType.APPLICATION_OCTET_STREAM)
+                    .header(org.springframework.http.HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"comprovante_" + despesa.getId() + "\"")
+                    .contentType(org.springframework.http.MediaType.parseMediaType(contentType))
                     .body(resource);
         } catch (java.io.FileNotFoundException e) {
             return ResponseEntity.notFound().build();
@@ -169,7 +202,8 @@ public class DespesaController {
                 despesa.getUsuario() != null ? despesa.getUsuario().getId() : null,
                 despesa.getUsuario() != null ? despesa.getUsuario().getNome() : null,
                 despesa.getStatusReembolso() != null ? despesa.getStatusReembolso().name() : null,
-                despesa.getComprovante()
+                despesa.getComprovante(),
+                despesa.getTipoArquivo()
         );
     }
 }

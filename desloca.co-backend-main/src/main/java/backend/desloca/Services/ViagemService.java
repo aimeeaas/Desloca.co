@@ -51,7 +51,7 @@ public class ViagemService {
                     viagem.setStatus(viagemAtualizada.getStatus());
                     viagem.setPoliticasViagem(viagemAtualizada.getPoliticasViagem());
                     viagem.setUsuarioResponsavel(viagemAtualizada.getUsuarioResponsavel());
-                    if (viagemAtualizada.getUsuarios() != null && !viagemAtualizada.getUsuarios().isEmpty()) {
+                    if (viagemAtualizada.getUsuarios() != null) {
                         viagem.setUsuarios(viagemAtualizada.getUsuarios());
                     }
                     return viagemRepository.save(viagem);

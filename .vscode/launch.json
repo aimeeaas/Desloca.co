@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-DeslocacoApplication<desloca>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "backend.desloca.DeslocacoApplication",
+            "projectName": "desloca",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

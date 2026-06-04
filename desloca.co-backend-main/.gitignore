@@ -19,6 +19,9 @@ target/
 *.iml
 *.ipr
 
+!**/src/main/resources/comprovantes
+!**/src/main/resources/documentos
+
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
